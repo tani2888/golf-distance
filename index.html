@@ -45,7 +45,7 @@ h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.01em
 .cinfo b{color:var(--ink)}
 .big{display:flex;align-items:baseline;gap:6px;margin:2px 0;line-height:1}
 #buf{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(72px,24vw,104px);font-weight:300;line-height:1;letter-spacing:-.03em}
-#buf.empty{color:var(--line)}
+#buf.blank{color:var(--line)}
 .big .u{font-size:22px;color:var(--mute)}
 .last{font-size:13px;color:var(--mute);min-height:18px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .opts{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:8px;margin-bottom:10px}
@@ -130,7 +130,7 @@ details[open] .chev{transform:rotate(90deg)}
   <div class="strip" id="clubs" role="group" aria-label="番手"></div>
   <div class="disp">
     <div class="cinfo" id="cinfo"></div>
-    <div class="big"><span id="buf" class="empty">0</span><span class="u" id="unit">yd</span></div>
+    <div class="big"><span id="buf" class="blank">0</span><span class="u" id="unit">yd</span></div>
     <div class="last" id="last"></div>
   </div>
   <div class="opts"><div class="seg" id="qseg" role="group" aria-label="当たり"></div><div class="seg" id="dseg" role="group" aria-label="方向"></div></div>
@@ -238,7 +238,7 @@ const U=()=>bag.unit==='m'?'m':'yd';
 const R=v=>Math.round(v);
 const segH=(map,key,cur)=>(Array.isArray(map)?map:Object.entries(map)).map(([k,v])=>`<button type="button" data-${key}="${k}" aria-pressed="${String(cur)===k}">${v}</button>`).join('');
 
-function renderBuf(){const b=$('#buf');b.textContent=buf||'0';b.classList.toggle('empty',!buf);$('#okb').disabled=!buf||!ui.club}
+function renderBuf(){const b=$('#buf');b.textContent=buf||'0';b.classList.toggle('blank',!buf);$('#okb').disabled=!buf||!ui.club}
 let lastClub=null;
 function renderRec(){
   if(!bag.clubs.includes(ui.club))ui.club=bag.clubs[0]||null;

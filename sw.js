@@ -1,6 +1,6 @@
 // オフラインでも開けるように、アプリ本体を端末に保存しておく。
 // 中身を更新したら VERSION を上げる（古い保存分は自動で消える）。
-const VERSION = 'v3';
+const VERSION = 'v4';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
 
 self.addEventListener('install', e => {
